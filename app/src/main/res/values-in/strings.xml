@@ -101,4 +101,9 @@
     <string name="previous">Sebelumnya</string>
     <string name="next">Berikutnya</string>
     <string name="playback_options">Opsi pemutaran</string>
+    <string name="flag_passenger_screen">Mode layar penumpang</string>
+    <string name="summary_passenger_screen">Video tetap diputar saat mobil bergerak. Hanya untuk layar yang tidak terlihat pengemudi</string>
+    <string name="passenger_confirm_title">Hanya layar penumpang</string>
+    <string name="passenger_confirm_message">Aktifkan hanya jika layar mobil tidak terlihat dari kursi pengemudi. Video akan tetap diputar saat mobil bergerak.</string>
+    <string name="passenger_confirm_yes">Pengemudi tidak melihatnya</string>
 </resources>

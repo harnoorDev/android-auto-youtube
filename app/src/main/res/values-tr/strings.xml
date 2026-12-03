@@ -101,4 +101,9 @@
     <string name="previous">Önceki</string>
     <string name="next">Sonraki</string>
     <string name="playback_options">Oynatma seçenekleri</string>
+    <string name="flag_passenger_screen">Yolcu ekranı modu</string>
+    <string name="summary_passenger_screen">Araç hareket ederken video oynamaya devam eder. Yalnızca sürücünün görmediği bir ekran için</string>
+    <string name="passenger_confirm_title">Yalnızca yolcu ekranı</string>
+    <string name="passenger_confirm_message">Bunu yalnızca araç ekranı sürücü koltuğundan görünmüyorsa açın. Araç hareket ederken video oynamaya devam eder.</string>
+    <string name="passenger_confirm_yes">Sürücü görmüyor</string>
 </resources>

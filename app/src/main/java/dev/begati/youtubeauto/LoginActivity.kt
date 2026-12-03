@@ -148,7 +148,7 @@ class LoginActivity : Activity() {
         if (savedInstanceState == null) {
             checkUpdate()
             // Audio-only turned on in the car: the car can't ask for location, so the phone does on its next launch.
-            if (flag(this, "audioWhileMoving")) requestLocation()
+            if (needsSpeed(flag(this, "audioWhileMoving"), flag(this, "passengerScreen"))) requestLocation()
         }
     }
 
