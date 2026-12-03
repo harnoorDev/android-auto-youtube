@@ -101,4 +101,9 @@
     <string name="previous">السابق</string>
     <string name="next">التالي</string>
     <string name="playback_options">خيارات التشغيل</string>
+    <string name="flag_passenger_screen">وضع شاشة الراكب</string>
+    <string name="summary_passenger_screen">يستمر الفيديو أثناء سير السيارة. فقط لشاشة لا يراها السائق</string>
+    <string name="passenger_confirm_title">شاشة الراكب فقط</string>
+    <string name="passenger_confirm_message">فعّل هذا فقط إذا كانت شاشة السيارة لا تُرى من مقعد السائق. سيستمر الفيديو أثناء سير السيارة.</string>
+    <string name="passenger_confirm_yes">السائق لا يراها</string>
 </resources>

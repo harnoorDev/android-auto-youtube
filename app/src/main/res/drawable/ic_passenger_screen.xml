@@ -1,0 +1,10 @@
+<!-- Material Symbols outlined "airline_seat_recline_normal", 24 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M800,880L640,680L360,680Q327,680 303.5,656.5Q280,633 280,600L280,360Q280,327 303.5,303.5Q327,280 360,280Q393,280 416.5,303.5Q440,327 440,360L440,560L560,560Q577,560 588.5,571.5Q600,583 600,600L600,620L680,620L860,840L800,880ZM600,800L280,800Q230,800 195,765Q160,730 160,680L160,320L240,320L240,680Q240,697 251.5,708.5Q263,720 280,720L600,720L600,800ZM360,240Q327,240 303.5,216.5Q280,193 280,160Q280,127 303.5,103.5Q327,80 360,80Q393,80 416.5,103.5Q440,127 440,160Q440,193 416.5,216.5Q393,240 360,240Z" />
+</vector>

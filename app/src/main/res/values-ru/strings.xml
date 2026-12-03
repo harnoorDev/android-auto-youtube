@@ -101,4 +101,9 @@
     <string name="previous">Предыдущее</string>
     <string name="next">Следующее</string>
     <string name="playback_options">Параметры воспроизведения</string>
+    <string name="flag_passenger_screen">Режим экрана пассажира</string>
+    <string name="summary_passenger_screen">Видео продолжается во время движения. Только для экрана, который не видит водитель</string>
+    <string name="passenger_confirm_title">Только экран пассажира</string>
+    <string name="passenger_confirm_message">Включайте, только если экран не виден с места водителя. Видео будет продолжаться во время движения.</string>
+    <string name="passenger_confirm_yes">Водитель его не видит</string>
 </resources>

@@ -101,4 +101,9 @@
     <string name="previous">Vorheriges</string>
     <string name="next">Nächstes</string>
     <string name="playback_options">Wiedergabeoptionen</string>
+    <string name="flag_passenger_screen">Beifahrer-Bildschirm-Modus</string>
+    <string name="summary_passenger_screen">Das Video läuft während der Fahrt weiter. Nur für einen Bildschirm, den der Fahrer nicht sieht</string>
+    <string name="passenger_confirm_title">Nur Beifahrer-Bildschirm</string>
+    <string name="passenger_confirm_message">Nur einschalten, wenn der Bildschirm vom Fahrersitz aus nicht zu sehen ist. Das Video läuft dann während der Fahrt weiter.</string>
+    <string name="passenger_confirm_yes">Der Fahrer sieht ihn nicht</string>
 </resources>

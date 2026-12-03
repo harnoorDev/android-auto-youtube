@@ -64,7 +64,7 @@ class UiPolishTest {
                 // Anúncios: Bloquear anúncios, Pular patrocínios
                 R.string.group_ads to listOf("skipAds", "sponsorBlock"),
                 // No carro: Só áudio, Tocar com outro app na tela, Página inicial, Continuar vídeo ao reconectar, Tamanho do texto
-                R.string.group_car to listOf("audioWhileMoving", "background", "navOverlay", "home", "resumeOnReconnect", "textZoom"),
+                R.string.group_car to listOf("audioWhileMoving", "passengerScreen", "background", "navOverlay", "home", "resumeOnReconnect", "textZoom"),
             ),
             PHONE_GROUPS,
         )
@@ -75,7 +75,7 @@ class UiPolishTest {
         val expected = mapOf(
             "quality" to R.drawable.ic_high_quality, "speed" to R.drawable.ic_speed, "aspect" to R.drawable.ic_aspect_ratio,
             "captions" to R.drawable.ic_closed_caption, "fullscreen" to R.drawable.ic_fullscreen, "skipAds" to R.drawable.ic_block,
-            "sponsorBlock" to R.drawable.ic_fast_forward, "audioWhileMoving" to R.drawable.ic_headphones,
+            "sponsorBlock" to R.drawable.ic_fast_forward, "audioWhileMoving" to R.drawable.ic_headphones, "passengerScreen" to R.drawable.ic_passenger_screen,
             "background" to R.drawable.ic_picture_in_picture_alt, "home" to R.drawable.ic_home,
             "textZoom" to R.drawable.ic_format_size, "navOverlay" to R.drawable.ic_navigation,
             "resumeOnReconnect" to R.drawable.ic_history,
@@ -89,6 +89,7 @@ class UiPolishTest {
         val expected = mapOf(
             "skipAds" to R.string.summary_skip_ads, // Pula os anúncios dos vídeos
             "sponsorBlock" to R.string.summary_sponsor_block, // Pula trechos patrocinados marcados pela comunidade
+            "passengerScreen" to R.string.summary_passenger_screen,
             "audioWhileMoving" to R.string.summary_audio_while_moving, // Esconde o vídeo enquanto o carro anda (usa o GPS)
             "fullscreen" to R.string.summary_fullscreen, // Abre o vídeo ocupando a tela do carro
             "background" to R.string.summary_background, // Continua tocando com o Maps ou outro app na frente
@@ -118,7 +119,7 @@ class UiPolishTest {
         )
         assertEquals(
             mapOf(
-                "skipAds" to true, "sponsorBlock" to true, "audioWhileMoving" to false,
+                "skipAds" to true, "sponsorBlock" to true, "audioWhileMoving" to true, "passengerScreen" to false,
                 "fullscreen" to true, "background" to true, "captions" to false, "navOverlay" to true,
                 "resumeOnReconnect" to false,
             ),

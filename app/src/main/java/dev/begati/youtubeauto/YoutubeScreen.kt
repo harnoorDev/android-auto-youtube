@@ -120,7 +120,7 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
         when (key) {
             "navOverlay" -> showNav()
             "textZoom" -> webView?.settings?.textZoom = choice(carContext, TEXT_ZOOM).toInt()
-            "audioWhileMoving", "locationGrantedAt" -> {
+            "audioWhileMoving", "passengerScreen", "locationGrantedAt" -> {
                 listenSpeed()
                 updateCover()
             }
@@ -197,7 +197,7 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
     // the phone (LoginActivity); without it the page just stays.
     // ponytail: GPS runs while the car screen lives; fine in a car on a charger, add a lower-power source if battery shows up
     private fun listenSpeed() {
-        if (!flag(carContext, "audioWhileMoving")) return stopSpeed()
+        if (!needsSpeed(flag(carContext, "audioWhileMoving"), flag(carContext, "passengerScreen"))) return stopSpeed()
         speed.start()
     }
 
@@ -206,9 +206,9 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
         updateCover()
     }
 
-    // Shows the cover while moving with the flag on; the video keeps playing under it.
+    // Shows the cover while moving with the flag on (unless it's a passenger-side screen); the video keeps playing under it.
     private fun updateCover() {
-        val on = speed.moving && flag(carContext, "audioWhileMoving")
+        val on = audioCoverOn(speed.moving, flag(carContext, "audioWhileMoving"), flag(carContext, "passengerScreen"))
         cover?.update(on, meta?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty(), meta?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART))
         placeEnd() // the cover came or went during a countdown
     }

@@ -50,7 +50,11 @@ internal val CHOICES = listOf(QUALITY, SPEED, ASPECT, HOME_PAGE, TEXT_ZOOM)
 internal val FLAGS = listOf(
     Flag("skipAds", R.string.flag_skip_ads),
     Flag("sponsorBlock", R.string.flag_sponsor_block),
-    Flag("audioWhileMoving", R.string.flag_audio_while_moving, default = false),
+    // Parked-only video by default: moving covers the video and keeps the sound (see YoutubeScreen.updateCover).
+    Flag("audioWhileMoving", R.string.flag_audio_while_moving),
+    // Screen out of the driver's view (a passenger-side display): video keeps playing while moving. Off by default,
+    // turned on only on the phone after a one-time confirmation (see SettingsActivity.Prefs).
+    Flag("passengerScreen", R.string.flag_passenger_screen, default = false),
     Flag("fullscreen", R.string.flag_fullscreen),
     Flag("background", R.string.flag_background),
     Flag("captions", R.string.flag_captions, default = false),
@@ -72,20 +76,22 @@ internal val CAR_SETTINGS = listOf(
 internal val PHONE_GROUPS = listOf(
     R.string.group_playback to listOf("quality", "speed", "aspect", "captions", "fullscreen"),
     R.string.group_ads to listOf("skipAds", "sponsorBlock"),
-    R.string.group_car to listOf("audioWhileMoving", "background", "navOverlay", "home", "resumeOnReconnect", "textZoom"),
+    R.string.group_car to listOf("audioWhileMoving", "passengerScreen", "background", "navOverlay", "home", "resumeOnReconnect", "textZoom"),
 )
 // Phone settings row icon per setting key.
 internal val SETTING_ICONS = mapOf(
     "quality" to R.drawable.ic_high_quality, "speed" to R.drawable.ic_speed, "aspect" to R.drawable.ic_aspect_ratio,
     "captions" to R.drawable.ic_closed_caption, "fullscreen" to R.drawable.ic_fullscreen, "skipAds" to R.drawable.ic_block,
     "sponsorBlock" to R.drawable.ic_fast_forward, "audioWhileMoving" to R.drawable.ic_headphones,
+    "passengerScreen" to R.drawable.ic_passenger_screen,
     "background" to R.drawable.ic_picture_in_picture_alt, "home" to R.drawable.ic_home, "textZoom" to R.drawable.ic_format_size,
     "navOverlay" to R.drawable.ic_navigation, "resumeOnReconnect" to R.drawable.ic_history,
 )
 // Summary shown under each phone switch: what it does, in the driver's words.
 internal val SWITCH_SUMMARIES = mapOf(
     "skipAds" to R.string.summary_skip_ads, "sponsorBlock" to R.string.summary_sponsor_block,
-    "audioWhileMoving" to R.string.summary_audio_while_moving, "fullscreen" to R.string.summary_fullscreen,
+    "audioWhileMoving" to R.string.summary_audio_while_moving,
+    "passengerScreen" to R.string.summary_passenger_screen, "fullscreen" to R.string.summary_fullscreen,
     "background" to R.string.summary_background, "captions" to R.string.summary_captions,
     "navOverlay" to R.string.summary_nav_overlay, "resumeOnReconnect" to R.string.summary_resume_on_reconnect,
 )
@@ -128,3 +134,10 @@ internal fun choice(ctx: Context, c: Choice) = choice(prefs(ctx), c)
 internal fun setChoice(ctx: Context, c: Choice, v: String) = setChoice(prefs(ctx), c, v)
 internal fun flag(ctx: Context, key: String) = flag(prefs(ctx), key)
 internal fun setFlag(ctx: Context, key: String, on: Boolean) = setFlag(prefs(ctx), key, on)
+
+// Whether the audio-only cover hides the video: moving, audio-only on, and not a passenger-side screen.
+internal fun audioCoverOn(moving: Boolean, audioWhileMoving: Boolean, passengerScreen: Boolean) =
+    moving && audioWhileMoving && !passengerScreen
+
+// Whether the car screen needs GPS speed at all: only when the cover can show.
+internal fun needsSpeed(audioWhileMoving: Boolean, passengerScreen: Boolean) = audioWhileMoving && !passengerScreen

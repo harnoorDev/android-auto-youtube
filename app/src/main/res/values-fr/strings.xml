@@ -101,4 +101,9 @@
     <string name="previous">Précédent</string>
     <string name="next">Suivant</string>
     <string name="playback_options">Options de lecture</string>
+    <string name="flag_passenger_screen">Mode écran passager</string>
+    <string name="summary_passenger_screen">La vidéo continue quand la voiture roule. Uniquement pour un écran que le conducteur ne voit pas</string>
+    <string name="passenger_confirm_title">Écran passager uniquement</string>
+    <string name="passenger_confirm_message">Activez ce mode seulement si l\'écran n\'est pas visible depuis le siège du conducteur. La vidéo continuera quand la voiture roule.</string>
+    <string name="passenger_confirm_yes">Le conducteur ne le voit pas</string>
 </resources>

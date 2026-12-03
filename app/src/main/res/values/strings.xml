@@ -112,4 +112,9 @@
     <string name="zoom_115" translatable="false" formatted="false">115%</string>
     <string name="zoom_130" translatable="false" formatted="false">130%</string>
     <string name="zoom_150" translatable="false" formatted="false">150%</string>
+    <string name="flag_passenger_screen">Passenger screen mode</string>
+    <string name="summary_passenger_screen">Video keeps playing while the car moves. Only for a screen the driver can\'t see</string>
+    <string name="passenger_confirm_title">Passenger screen only</string>
+    <string name="passenger_confirm_message">Turn this on only if the car screen can\'t be seen from the driver\'s seat. Video will keep playing while the car moves.</string>
+    <string name="passenger_confirm_yes">The driver can\'t see it</string>
 </resources>

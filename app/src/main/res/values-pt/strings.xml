@@ -101,4 +101,9 @@
     <string name="previous">Anterior</string>
     <string name="next">Próximo</string>
     <string name="playback_options">Opções de reprodução</string>
+    <string name="flag_passenger_screen">Modo tela do passageiro</string>
+    <string name="summary_passenger_screen">O vídeo continua com o carro em movimento. Só para uma tela que o motorista não vê</string>
+    <string name="passenger_confirm_title">Só para a tela do passageiro</string>
+    <string name="passenger_confirm_message">Ative só se a tela do carro não puder ser vista do banco do motorista. O vídeo vai continuar com o carro em movimento.</string>
+    <string name="passenger_confirm_yes">O motorista não vê</string>
 </resources>
