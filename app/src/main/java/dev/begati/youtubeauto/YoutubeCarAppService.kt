@@ -98,10 +98,14 @@ internal fun webViewBounds(w: Int, h: Int, area: List<Int>?): List<Int> {
 // Watch page the car opens for a media id (from the phone, the media list or a short): "<video>" or, for a video
 // of a playlist in the media list, "<video>@<playlist>", opened in that playlist so YouTube plays its next item
 // (spec next-video). An invalid playlist id opens the video alone.
+// A "~<seconds>" suffix (spec handoff, from sharedMediaId) starts the video there.
 internal fun watchUrl(mediaId: String): String {
-    val videoId = mediaId.substringBefore('@')
-    val list = mediaId.substringAfter('@', "").takeIf { PLAYLIST_ID.matches(it) }
-    return "https://m.youtube.com/watch?v=" + java.net.URLEncoder.encode(videoId, "UTF-8") + (list?.let { "&list=$it" } ?: "")
+    val start = mediaId.substringAfter('~', "").toIntOrNull()?.takeIf { it > 0 }
+    val base = mediaId.substringBefore('~')
+    val videoId = base.substringBefore('@')
+    val list = base.substringAfter('@', "").takeIf { PLAYLIST_ID.matches(it) }
+    return "https://m.youtube.com/watch?v=" + java.net.URLEncoder.encode(videoId, "UTF-8") + (list?.let { "&list=$it" } ?: "") +
+        (start?.let { "&t=${it}s" } ?: "")
 }
 
 // Callback while no car screen is alive: the WebView (the actual player) only exists in that screen.

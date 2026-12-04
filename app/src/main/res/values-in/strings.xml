@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">Hanya layar penumpang</string>
     <string name="passenger_confirm_message">Aktifkan hanya jika layar mobil tidak terlihat dari kursi pengemudi. Video akan tetap diputar saat mobil bergerak.</string>
     <string name="passenger_confirm_yes">Pengemudi tidak melihatnya</string>
+    <string name="queue_share_label">Tambahkan ke antrean mobil</string>
+    <string name="queue_title">Antrean mobil</string>
+    <string name="queue_summary">%1$d dalam antrean. Ketuk untuk mengosongkan</string>
+    <string name="queue_empty">Kosong. Bagikan video dengan \"Tambahkan ke antrean mobil\"</string>
+    <plurals name="queued">
+        <item quantity="one">Ditambahkan ke antrean mobil (%d video)</item>
+        <item quantity="other">Ditambahkan ke antrean mobil (%d video)</item>
+    </plurals>
 </resources>

@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">Solo schermo del passeggero</string>
     <string name="passenger_confirm_message">Attivala solo se lo schermo dell\'auto non è visibile dal posto di guida. Il video continuerà con l\'auto in movimento.</string>
     <string name="passenger_confirm_yes">Il conducente non lo vede</string>
+    <string name="queue_share_label">Aggiungi alla coda dell\'auto</string>
+    <string name="queue_title">Coda dell\'auto</string>
+    <string name="queue_summary">%1$d in coda. Tocca per svuotare</string>
+    <string name="queue_empty">Vuota. Condividi un video con \"Aggiungi alla coda dell\'auto\"</string>
+    <plurals name="queued">
+        <item quantity="one">Aggiunto alla coda dell\'auto (%d video)</item>
+        <item quantity="other">Aggiunto alla coda dell\'auto (%d video)</item>
+    </plurals>
 </resources>

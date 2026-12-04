@@ -178,6 +178,23 @@ internal fun videoIdFromUrl(url: String): String? {
     return m.groupValues[1].takeIf(::isVideoId)
 }
 
+// Start time in seconds of a link's t= / start= ("90", "90s", "1m30s", "1h2m3s"); null when absent, zero or invalid.
+internal fun startSeconds(url: String): Int? {
+    val v = Regex("""[?&#](?:t|start)=([0-9hms]+)""").find(url)?.groupValues?.get(1) ?: return null
+    val secs = v.toIntOrNull() ?: Regex("""^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$""").find(v)?.groupValues?.drop(1)
+        ?.map { it.toIntOrNull() ?: 0 }?.let { (h, m, s) -> h * 3600 + m * 60 + s } ?: return null
+    return secs.takeIf { it in 1..86_400 }
+}
+
+// Media id of the first YouTube link in shared text, keeping its start time as "<video>~<seconds>" (spec handoff):
+// a video shared from the phone at 12:34 ("Start at" in YouTube's share sheet) continues there in the car.
+internal fun sharedMediaId(text: String?): String? =
+    text?.let { t ->
+        Regex("""https?://\S+""").findAll(t).firstNotNullOfOrNull { u ->
+            videoIdFromUrl(u.value)?.let { id -> startSeconds(u.value)?.let { "$id~$it" } ?: id }
+        }
+    }
+
 // Video id of the first YouTube link in shared text (the YouTube app shares "Title https://youtu.be/<id>?si=…").
 internal fun sharedVideoId(text: String?): String? =
     text?.let { t -> Regex("""https?://\S+""").findAll(t).firstNotNullOfOrNull { videoIdFromUrl(it.value) } }

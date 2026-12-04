@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">Tylko ekran pasażera</string>
     <string name="passenger_confirm_message">Włącz tylko wtedy, gdy ekranu nie widać z miejsca kierowcy. Wideo będzie grać dalej podczas jazdy.</string>
     <string name="passenger_confirm_yes">Kierowca go nie widzi</string>
+    <string name="queue_share_label">Dodaj do kolejki w aucie</string>
+    <string name="queue_title">Kolejka w aucie</string>
+    <string name="queue_summary">W kolejce: %1$d. Dotknij, aby wyczyścić</string>
+    <string name="queue_empty">Pusta. Udostępnij film przez \"Dodaj do kolejki w aucie\"</string>
+    <plurals name="queued">
+        <item quantity="one">Dodano do kolejki w aucie (%d film)</item>
+        <item quantity="other">Dodano do kolejki w aucie (filmów: %d)</item>
+    </plurals>
 </resources>
