@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">Só para a tela do passageiro</string>
     <string name="passenger_confirm_message">Ative só se a tela do carro não puder ser vista do banco do motorista. O vídeo vai continuar com o carro em movimento.</string>
     <string name="passenger_confirm_yes">O motorista não vê</string>
+    <string name="queue_share_label">Adicionar à fila do carro</string>
+    <string name="queue_title">Fila do carro</string>
+    <string name="queue_summary">%1$d na fila. Toque para limpar</string>
+    <string name="queue_empty">Vazia. Compartilhe um vídeo com \"Adicionar à fila do carro\"</string>
+    <plurals name="queued">
+        <item quantity="one">Adicionado à fila do carro (%d vídeo)</item>
+        <item quantity="other">Adicionado à fila do carro (%d vídeos)</item>
+    </plurals>
 </resources>

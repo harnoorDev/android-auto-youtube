@@ -65,6 +65,8 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
     // Whether YouTube's player has a previous and a next video (spec prev-next), as the page last reported.
     private var hasPrevious = false
     private var hasNext = false
+    // The queue already moved on for this end (spec queue); cleared when a video plays again.
+    private var queueSent = false
     // Video id the neighbors above belong to.
     private var neighborsOf: String? = null
     private var autonav: Boolean? = null
@@ -119,6 +121,7 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
     private val navPref = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
             "navOverlay" -> showNav()
+            "queue" -> invalidate() // the side strip shows next while something is queued
             "textZoom" -> webView?.settings?.textZoom = choice(carContext, TEXT_ZOOM).toInt()
             "audioWhileMoving", "passengerScreen", "locationGrantedAt" -> {
                 listenSpeed()
@@ -135,7 +138,7 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
     private val wheelTick = Runnable { wheel.tick() }
     private val wheel: WheelKeys = WheelKeys({ ui.postDelayed(wheelTick, it) }, { ui.removeCallbacks(wheelTick) }) {
         when (it) {
-            Wheel.NEXT -> js(JS_NEXT)
+            Wheel.NEXT -> next()
             Wheel.PREVIOUS -> js(previousJs(hasPrevious))
             Wheel.FORWARD -> js(jsSeekBy(10))
             Wheel.BACK -> js(jsSeekBy(-10))
@@ -154,7 +157,7 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
             }
             override fun onPlay() { js(JS_PLAY) }
             override fun onPause() { js(JS_PAUSE) }
-            override fun onSkipToNext() { js(JS_NEXT) }
+            override fun onSkipToNext() = next()
             override fun onSkipToPrevious() { js(previousJs(hasPrevious)) } // same as the side strip's previous
             override fun onSeekTo(pos: Long) { js(jsSeekTo(pos / 1000.0)) }
             override fun onCustomAction(action: String, extras: Bundle?) {
@@ -213,6 +216,12 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
         placeEnd() // the cover came or went during a countdown
     }
 
+    // Next video: the car queue's first one, else YouTube's next (spec queue).
+    private fun next() {
+        val queued = queuePop(prefs(carContext))
+        if (queued != null) open(watchUrl(queued)) else js(JS_NEXT)
+    }
+
     // Opens [url] in the car; with no player yet it loads pageUrl when the car shows the screen.
     private fun open(url: String) {
         if (!lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED)) return waitForCar(url) // screen gone meanwhile
@@ -258,6 +267,12 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
     private fun setEnded(e: Boolean, an: Int, video: String) {
         autonav = if (an < 0) null else an == 1
         endedAt = if (!e) 0L else endedAt.takeIf { it > 0 } ?: SystemClock.uptimeMillis()
+        // A queued video comes first (spec queue): it plays as soon as this one ends, before YouTube's own pick.
+        if (queueNextDue(e, pageUrl, queueSent, queueSize(prefs(carContext)) > 0, video)) {
+            queueSent = true
+            queuePop(prefs(carContext))?.let { return open(watchUrl(it)) }
+        }
+        if (!e) queueSent = false
         // Autoplay outside a playlist: start YouTube's pick now instead of after its ~10 s wait. If nothing starts,
         // the countdown below still goes home.
         if (earlyNextDue(e, autonav, pageUrl, nextSent, video)) {
@@ -388,7 +403,7 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
         // Previous video in YouTube's queue, or the start of this one when there is none (spec prev-next).
         "previous" -> Action.Builder().setIcon(icon(R.drawable.ic_skip_previous))
             .setOnClickListener { js(previousJs(hasPrevious)) }.build()
-        "next" -> Action.Builder().setIcon(icon(R.drawable.ic_skip_next)).setOnClickListener { js(JS_NEXT) }.build()
+        "next" -> Action.Builder().setIcon(icon(R.drawable.ic_skip_next)).setOnClickListener { next() }.build()
         // Go to (Início, Inscrições, Histórico, Playlists) while browsing, one tap from the page.
         "goto" -> Action.Builder().setIcon(icon(R.drawable.ic_video_library))
             .setOnClickListener { screenManager.push(HomeMenuScreen(carContext, ::goTo)) }.build()
@@ -447,7 +462,7 @@ class YoutubeScreen(ctx: CarContext) : Screen(ctx), SurfaceCallback {
         .setMapActionStrip(
             ActionStrip.Builder().apply {
                 stripWatch = onWatch
-                for (key in mapStrip(onWatch, hasNext)) add(mapAction(key))
+                for (key in mapStrip(onWatch, hasNext || queueSize(prefs(carContext)) > 0)) add(mapAction(key))
             }.build()
         )
         .build()

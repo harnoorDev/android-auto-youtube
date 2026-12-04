@@ -24,13 +24,30 @@ internal fun Activity.requestLocation() {
 class ShareActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val id = sharedVideoId(intent.getStringExtra(Intent.EXTRA_TEXT) ?: intent.dataString)
+        val id = sharedMediaId(intent.getStringExtra(Intent.EXTRA_TEXT) ?: intent.dataString)
         val msg = when {
             id == null -> R.string.share_no_video
             carPlaying() -> R.string.video_sent
             else -> R.string.video_saved
         }
         if (id != null) MediaController(this, mediaSession(this).sessionToken).transportControls.playFromMediaId(id, null)
+        android.widget.Toast.makeText(this, msg, android.widget.Toast.LENGTH_LONG).show()
+        finish()
+    }
+}
+
+/**
+ * Share target "Add to car queue": the shared video waits in the queue and plays in the car after the current one
+ * (spec queue), before YouTube's own next video. No UI of its own: a toast with the queue's length, then gone.
+ */
+class QueueActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val id = sharedMediaId(intent.getStringExtra(Intent.EXTRA_TEXT) ?: intent.dataString)
+        val msg = if (id == null) getString(R.string.share_no_video) else {
+            queueAdd(prefs(this), id)
+            resources.getQuantityString(R.plurals.queued, queueSize(prefs(this)), queueSize(prefs(this)))
+        }
         android.widget.Toast.makeText(this, msg, android.widget.Toast.LENGTH_LONG).show()
         finish()
     }
@@ -129,12 +146,31 @@ class SettingsActivity : Activity() {
                     }
                 }
             }
+            category(R.string.queue_title).addPreference(queueRow().also(::showQueue))
+        }
+
+        // Car queue row (spec queue): how many videos wait; a tap clears them.
+        private fun queueRow(): android.preference.Preference = android.preference.Preference(activity).apply {
+            key = "queueRow"
+            setTitle(R.string.queue_title)
+            isPersistent = false
+            setOnPreferenceClickListener {
+                queueClear(prefs(activity))
+                showQueue(this)
+                true
+            }
+        }
+
+        private fun showQueue(p: android.preference.Preference) {
+            val n = queueSize(prefs(activity))
+            p.summary = if (n == 0) getString(R.string.queue_empty) else getString(R.string.queue_summary, n)
         }
 
         // The switch shows whether on-screen navigation works: on by default, but without notification access it reads
         // off, and turning it on asks for the access. Back from Android's access screen, access granted keeps it on.
         override fun onResume() {
             super.onResume()
+            findPreference("queueRow")?.let(::showQueue) // shared to the queue while the settings were in the background
             val p = findPreference("navOverlay") as? android.preference.SwitchPreference ?: return
             p.isChecked = navSwitchShown(flag(activity, "navOverlay"), activity.navAccess())
         }

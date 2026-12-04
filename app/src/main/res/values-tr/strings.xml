@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">Yalnızca yolcu ekranı</string>
     <string name="passenger_confirm_message">Bunu yalnızca araç ekranı sürücü koltuğundan görünmüyorsa açın. Araç hareket ederken video oynamaya devam eder.</string>
     <string name="passenger_confirm_yes">Sürücü görmüyor</string>
+    <string name="queue_share_label">Araç sırasına ekle</string>
+    <string name="queue_title">Araç sırası</string>
+    <string name="queue_summary">Sırada %1$d video. Temizlemek için dokunun</string>
+    <string name="queue_empty">Boş. Bir videoyu \"Araç sırasına ekle\" ile paylaşın</string>
+    <plurals name="queued">
+        <item quantity="one">Araç sırasına eklendi (%d video)</item>
+        <item quantity="other">Araç sırasına eklendi (%d video)</item>
+    </plurals>
 </resources>

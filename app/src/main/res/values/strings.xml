@@ -117,4 +117,12 @@
     <string name="passenger_confirm_title">Passenger screen only</string>
     <string name="passenger_confirm_message">Turn this on only if the car screen can\'t be seen from the driver\'s seat. Video will keep playing while the car moves.</string>
     <string name="passenger_confirm_yes">The driver can\'t see it</string>
+    <string name="queue_share_label">Add to car queue</string>
+    <string name="queue_title">Car queue</string>
+    <string name="queue_summary">%1$d queued. Tap to clear</string>
+    <string name="queue_empty">Empty. Share a video with \"Add to car queue\"</string>
+    <plurals name="queued">
+        <item quantity="one">Added to the car queue (%d video)</item>
+        <item quantity="other">Added to the car queue (%d videos)</item>
+    </plurals>
 </resources>

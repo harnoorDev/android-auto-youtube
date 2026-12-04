@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">Nur Beifahrer-Bildschirm</string>
     <string name="passenger_confirm_message">Nur einschalten, wenn der Bildschirm vom Fahrersitz aus nicht zu sehen ist. Das Video läuft dann während der Fahrt weiter.</string>
     <string name="passenger_confirm_yes">Der Fahrer sieht ihn nicht</string>
+    <string name="queue_share_label">Zur Auto-Warteschlange</string>
+    <string name="queue_title">Auto-Warteschlange</string>
+    <string name="queue_summary">%1$d in der Warteschlange. Tippen zum Leeren</string>
+    <string name="queue_empty">Leer. Teile ein Video mit \"Zur Auto-Warteschlange\"</string>
+    <plurals name="queued">
+        <item quantity="one">Zur Auto-Warteschlange hinzugefügt (%d Video)</item>
+        <item quantity="other">Zur Auto-Warteschlange hinzugefügt (%d Videos)</item>
+    </plurals>
 </resources>

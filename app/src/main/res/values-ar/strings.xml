@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">شاشة الراكب فقط</string>
     <string name="passenger_confirm_message">فعّل هذا فقط إذا كانت شاشة السيارة لا تُرى من مقعد السائق. سيستمر الفيديو أثناء سير السيارة.</string>
     <string name="passenger_confirm_yes">السائق لا يراها</string>
+    <string name="queue_share_label">أضف إلى قائمة انتظار السيارة</string>
+    <string name="queue_title">قائمة انتظار السيارة</string>
+    <string name="queue_summary">%1$d في الانتظار. انقر للمسح</string>
+    <string name="queue_empty">فارغة. شارك فيديو عبر \"أضف إلى قائمة انتظار السيارة\"</string>
+    <plurals name="queued">
+        <item quantity="one">أُضيف إلى قائمة انتظار السيارة (%d فيديو)</item>
+        <item quantity="other">أُضيف إلى قائمة انتظار السيارة (%d فيديو)</item>
+    </plurals>
 </resources>

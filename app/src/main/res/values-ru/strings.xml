@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">Только экран пассажира</string>
     <string name="passenger_confirm_message">Включайте, только если экран не виден с места водителя. Видео будет продолжаться во время движения.</string>
     <string name="passenger_confirm_yes">Водитель его не видит</string>
+    <string name="queue_share_label">Добавить в очередь машины</string>
+    <string name="queue_title">Очередь в машине</string>
+    <string name="queue_summary">В очереди: %1$d. Нажмите, чтобы очистить</string>
+    <string name="queue_empty">Пусто. Поделитесь видео через \"Добавить в очередь машины\"</string>
+    <plurals name="queued">
+        <item quantity="one">Добавлено в очередь машины (%d видео)</item>
+        <item quantity="other">Добавлено в очередь машины (%d видео)</item>
+    </plurals>
 </resources>

@@ -57,6 +57,19 @@
             </intent-filter>
         </activity>
 
+        <!-- Share target "Add to car queue": plays after the current video in the car. No UI, a toast only. -->
+        <activity
+            android:name=".QueueActivity"
+            android:exported="true"
+            android:label="@string/queue_share_label"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
         <!-- Thumbnails for the car's media list (Android Auto only loads content:// artwork). -->
         <provider
             android:name=".ThumbProvider"

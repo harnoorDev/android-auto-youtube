@@ -106,4 +106,12 @@
     <string name="passenger_confirm_title">Écran passager uniquement</string>
     <string name="passenger_confirm_message">Activez ce mode seulement si l\'écran n\'est pas visible depuis le siège du conducteur. La vidéo continuera quand la voiture roule.</string>
     <string name="passenger_confirm_yes">Le conducteur ne le voit pas</string>
+    <string name="queue_share_label">Ajouter à la file de la voiture</string>
+    <string name="queue_title">File de la voiture</string>
+    <string name="queue_summary">%1$d en attente. Touchez pour vider</string>
+    <string name="queue_empty">Vide. Partagez une vidéo avec \"Ajouter à la file de la voiture\"</string>
+    <plurals name="queued">
+        <item quantity="one">Ajouté à la file de la voiture (%d vidéo)</item>
+        <item quantity="other">Ajouté à la file de la voiture (%d vidéos)</item>
+    </plurals>
 </resources>
