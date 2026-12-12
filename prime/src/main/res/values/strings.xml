@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prime Auto</string>
+    <string name="back">Back</string>
+    <string name="home">Home</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="rewind_10">Back 10 s</string>
+    <string name="forward_10">Forward 10 s</string>
+    <string name="audio_only_moving">Audio only while driving</string>
+    <string name="audio_only_hint">Passenger screen mode on the phone keeps the video on</string>
+    <string name="sign_in_on_phone_title">Sign in on your phone</string>
+    <string name="sign_in_on_phone">Open Prime Auto on the phone and sign in to Amazon. The car screen has no keyboard.</string>
+    <string name="drm_ok">Prime Video DRM is available</string>
+    <string name="drm_missing">This phone\'s WebView offers no Widevine DRM: Prime Video can\'t play here</string>
+    <string name="drm_hw_only">Only hardware DRM is offered: video may stay black on the car screen</string>
+</resources>

@@ -6,3 +6,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "yt-auto"
 include(":app")
+include(":prime")
