@@ -33,8 +33,18 @@ class PassengerScreenTest {
     }
 
     @Test
-    fun `PAS-05 passenger mode is a phone setting only, never in the car settings`() {
-        assertFalse(CAR_SETTINGS.any { it.first == "passengerScreen" })
+    fun `PAS-05 passenger mode is first in the car settings and in the phone settings`() {
+        assertEquals("passengerScreen", CAR_SETTINGS.first().first)
         assertEquals(1, PHONE_GROUPS.flatMap { it.second }.count { it == "passengerScreen" })
+    }
+
+    @Test
+    fun `PAS-06 first turn-on needs confirmation, then never again`() {
+        val prefs = MemoryPrefs()
+        assertTrue(passengerNeedsConfirm(prefs, on = true))
+        assertFalse(passengerNeedsConfirm(prefs, on = false))
+        confirmPassenger(prefs)
+        assertTrue(flag(prefs, "passengerScreen"))
+        assertFalse(passengerNeedsConfirm(prefs, on = true))
     }
 }

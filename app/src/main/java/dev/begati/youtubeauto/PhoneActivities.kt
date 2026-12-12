@@ -109,12 +109,12 @@ class SettingsActivity : Activity() {
                 // Passenger screen mode lets video play while moving: turning it on asks, once, to confirm the car screen
                 // can't be seen from the driver's seat. Turning it off always works.
                 if (f.key == "passengerScreen") setOnPreferenceChangeListener { pref, on ->
-                    if (on != true || prefs(ctx).getBoolean("passengerConfirmed", false)) return@setOnPreferenceChangeListener true
+                    if (!passengerNeedsConfirm(prefs(ctx), on == true)) return@setOnPreferenceChangeListener true
                     android.app.AlertDialog.Builder(ctx)
                         .setTitle(R.string.passenger_confirm_title)
                         .setMessage(R.string.passenger_confirm_message)
                         .setPositiveButton(R.string.passenger_confirm_yes) { _, _ ->
-                            prefs(ctx).edit().putBoolean("passengerConfirmed", true).apply()
+                            confirmPassenger(prefs(ctx))
                             (pref as android.preference.SwitchPreference).isChecked = true
                         }
                         .setNegativeButton(android.R.string.cancel, null)

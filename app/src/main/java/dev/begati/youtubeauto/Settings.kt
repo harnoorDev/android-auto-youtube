@@ -53,7 +53,7 @@ internal val FLAGS = listOf(
     // Parked-only video by default: moving covers the video and keeps the sound (see YoutubeScreen.updateCover).
     Flag("audioWhileMoving", R.string.flag_audio_while_moving),
     // Screen out of the driver's view (a passenger-side display): video keeps playing while moving. Off by default,
-    // turned on only on the phone after a one-time confirmation (see SettingsActivity.Prefs).
+    // turned on (phone or car) only after a one-time confirmation (see SettingsActivity.Prefs, PassengerConfirmScreen).
     Flag("passengerScreen", R.string.flag_passenger_screen, default = false),
     Flag("fullscreen", R.string.flag_fullscreen),
     Flag("background", R.string.flag_background),
@@ -64,6 +64,8 @@ internal val FLAGS = listOf(
 
 // Car settings (setting key, icon), in order: only what a driver changes while watching; the rest is on the phone.
 internal val CAR_SETTINGS = listOf(
+    // First, so hosts that shorten lists while driving never cut it off.
+    "passengerScreen" to R.drawable.ic_passenger_screen,
     QUALITY.key to R.drawable.ic_high_quality,
     SPEED.key to R.drawable.ic_speed,
     ASPECT.key to R.drawable.ic_aspect_ratio,
@@ -140,4 +142,10 @@ internal fun audioCoverOn(moving: Boolean, audioWhileMoving: Boolean, passengerS
     moving && audioWhileMoving && !passengerScreen
 
 // Whether the car screen needs GPS speed at all: only when the cover can show.
+// Turning passenger mode on needs the one-time confirmation first; off, or already confirmed, goes straight through.
+internal fun passengerNeedsConfirm(prefs: SharedPreferences, on: Boolean) = on && !prefs.getBoolean("passengerConfirmed", false)
+
+internal fun confirmPassenger(prefs: SharedPreferences) =
+    prefs.edit().putBoolean("passengerConfirmed", true).putBoolean("passengerScreen", true).apply()
+
 internal fun needsSpeed(audioWhileMoving: Boolean, passengerScreen: Boolean) = audioWhileMoving && !passengerScreen

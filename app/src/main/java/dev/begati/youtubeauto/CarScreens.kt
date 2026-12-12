@@ -38,6 +38,15 @@ class SettingsScreen(ctx: CarContext, private val onGo: (String) -> Unit, privat
                 val f = FLAGS.first { it.key == key }
                 row.setTitle(carContext.getString(f.title))
                     .setToggle(Toggle.Builder { on ->
+                        // Passenger mode, first time on: confirm the screen is out of the driver's view first.
+                        if (f.key == "passengerScreen" && passengerNeedsConfirm(prefs(carContext), on)) {
+                            screenManager.push(PassengerConfirmScreen(carContext) {
+                                invalidate()
+                                onChanged()
+                            })
+                            invalidate() // the toggle reads off until confirmed
+                            return@Builder
+                        }
                         setFlag(carContext, f.key, on)
                         // The car cannot open the phone's access screen: point there.
                         if (f.key == "navOverlay" && on && !carContext.navAccess())
@@ -126,6 +135,20 @@ class GesturesScreen(ctx: CarContext) : Screen(ctx) {
             .setSingleList(list.build())
             .build()
     }
+}
+
+/** One-time confirmation before Passenger screen mode lets video play while moving (spec passenger-screen). */
+class PassengerConfirmScreen(ctx: CarContext, private val onConfirmed: () -> Unit) : Screen(ctx) {
+    override fun onGetTemplate() = MessageTemplate.Builder(carContext.getString(R.string.passenger_confirm_message))
+        .setTitle(carContext.getString(R.string.passenger_confirm_title))
+        .setHeaderAction(Action.BACK)
+        .addAction(Action.Builder().setTitle(carContext.getString(R.string.passenger_confirm_yes)).setOnClickListener {
+            confirmPassenger(prefs(carContext))
+            screenManager.pop()
+            onConfirmed()
+        }.build())
+        .addAction(Action.Builder().setTitle(carContext.getString(android.R.string.cancel)).setOnClickListener { screenManager.pop() }.build())
+        .build()
 }
 
 class SignInScreen(ctx: CarContext) : Screen(ctx) {

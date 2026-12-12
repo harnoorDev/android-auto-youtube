@@ -44,6 +44,7 @@ class UiPolishTest {
     fun `CSET-01 car settings are quality speed captions navigation`() {
         assertEquals(
             listOf(
+                "passengerScreen" to R.drawable.ic_passenger_screen, // Passenger screen mode, first
                 "quality" to R.drawable.ic_high_quality, // Qualidade do vídeo
                 "speed" to R.drawable.ic_speed, // Velocidade
                 "aspect" to R.drawable.ic_aspect_ratio, // Proporção
